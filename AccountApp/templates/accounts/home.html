@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 80px; }
+        h1 { color: #2c5f8a; }
+        a { color: #2c5f8a; display: block; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Hello {{ name }} !!</h1>
+    <a href="{% url 'listSpecialities' %}">Voir les spécialités</a>
+    <a href="{% url 'addSpeciality' %}">Ajouter une spécialité</a>
+    <a href="/admin/">Administration</a>
+</body>
+</html>

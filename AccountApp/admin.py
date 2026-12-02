@@ -12,7 +12,35 @@ class AppointmentStacked(admin.StackedInline):
 
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
-    pass
+    list_display = ("username", "first_name", "last_name", "email", "is_staff", "is_active")
+    search_fields = ("username", "first_name", "last_name", "email")
+    list_filter = ("is_staff", "is_active")
+
+    # Formulaire de modification
+    fieldsets = (
+        (None, {
+            "fields": ("username", "password")
+        }),
+        ("Informations personnelles", {
+            "fields": ("first_name", "last_name", "email")
+        }),
+        ("Permissions", {
+            "fields": ("is_staff", "is_active", "user_permissions")
+        }),
+        ("Dates importantes", {
+            "fields": ("date_joined",)
+        }),
+    )
+
+    # Formulaire de création
+    add_fieldsets = (
+        (None, {
+            "classes": ("wide",),
+            "fields": ("username", "password1", "password2"),
+        }),
+    )
+
+    filter_horizontal = ("user_permissions",)
 
 
 @admin.register(Speciality)

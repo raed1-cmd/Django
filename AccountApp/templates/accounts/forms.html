@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une spécialité</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 60px auto; }
+        h2 { color: #2c5f8a; }
+        input[type=text] { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; }
+        button { padding: 8px 16px; background: #2c5f8a; color: white; border: none; cursor: pointer; }
+        .errorlist { color: red; padding-left: 0; list-style: none; }
+    </style>
+</head>
+<body>
+    <h2>Ajouter une spécialité</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <p><a href="{% url 'listSpecialities' %}">Retour à la liste</a></p>
+</body>
+</html>

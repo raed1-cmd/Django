@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ spec.name }}</title>
+</head>
+<body>
+    <h2>Spécialité : {{ spec.name }}</h2>
+
+    <h3>Docteurs</h3>
+    <ul>
+        {% for d in liste %}
+            <li>{{ d }} (licence : {{ d.license_number }}, tél : {{ d.phone }})</li>
+        {% empty %}
+            <li>Aucun docteur pour cette spécialité.</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{% url 'listSpecialities' %}">Retour à la liste</a></p>
+</body>
+</html>
